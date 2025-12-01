@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Form Pembayaran</title>
+    <meta charset="UTF-8" />
+    <style>
+      :root {
+        --primary: #f06292;
+        --secondary: #fbcfe8;
+        --muted: #7c3a5c;
+        --border: #f4d9e7;
+        --bg: linear-gradient(135deg, #fff1f8, #ffe5f1 45%, #fff7fb);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        font-family: "Poppins", "Segoe UI", Tahoma, sans-serif;
+        color: #3b1429;
+        padding: 32px 16px;
+      }
+      .page {
+        max-width: 960px;
+        margin: 0 auto;
+        background: #fff7fb;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 14px 38px rgba(231, 84, 128, 0.12);
+      }
+      h1 {
+        margin: 0 0 16px;
+        color: #bf1658;
+        letter-spacing: 0.2px;
+      }
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      label {
+        font-weight: 600;
+        color: var(--muted);
+      }
+      input[type="text"],
+      input[type="number"],
+      select {
+        width: 100%;
+        max-width: 520px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        font-size: 14px;
+        background: #fff;
+      }
+      input:focus,
+      select:focus {
+        outline: 2px solid #f9c5da;
+        border-color: #f191b7;
+      }
+      .buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      button,
+      .btn {
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 14px;
+        padding: 11px 18px;
+        cursor: pointer;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 22px rgba(240, 98, 146, 0.2);
+      }
+      button:hover,
+      .btn:hover {
+        background: #e0487f;
+      }
+      .btn.secondary {
+        background: #ffe0ed;
+        color: #b01352;
+        box-shadow: 0 6px 16px rgba(240, 98, 146, 0.12);
+      }
+      .btn.secondary:hover {
+        background: #ffd1e4;
+      }
+      .message {
+        border-radius: 10px;
+        padding: 12px 14px;
+        border: 1px solid;
+      }
+      .error {
+        border-color: #fda4af;
+        background: #fff1f2;
+        color: #b91c1c;
+      }
+      .success {
+        border-color: #86efac;
+        background: #f0fdf4;
+        color: #166534;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1
+        th:text="${pembayaranForm.id == null ? 'Tambah Pembayaran' : 'Edit Pembayaran'}"
+      ></h1>
+      <form
+        action="#"
+        th:action="@{/pembayaran/save}"
+        th:object="${pembayaranForm}"
+        method="post"
+      >
+        <input type="hidden" th:field="*{id}" />
+        <div>
+          <label>ID Pembayaran:</label>
+          <input type="text" th:field="*{idPembayaran}" required />
+        </div>
+        <div>
+          <label>Jumlah:</label>
+          <input type="number" step="0.01" th:field="*{jumlah}" required />
+        </div>
+        <div th:if="${pembayaranForm.id == null}">
+          <label>Tipe:</label>
+          <select th:field="*{tipe}">
+            <option
+              th:each="t : ${tipeOptions}"
+              th:value="${t}"
+              th:text="${t}"
+            ></option>
+          </select>
+        </div>
+        <div th:unless="${pembayaranForm.id == null}">
+          <label>Tipe:</label>
+          <span th:text="${pembayaranForm.tipe}"></span>
+          <input type="hidden" th:field="*{tipe}" />
+        </div>
+        <div id="cashFields">
+          <label>No Rekening (Cash):</label>
+          <input type="text" th:field="*{noRekening}" />
+        </div>
+        <div id="transferFields">
+          <label>Jumlah Tunai (Transfer):</label>
+          <input type="number" step="0.01" th:field="*{jumlahTunai}" />
+        </div>
+        <div class="buttons">
+          <button type="submit">Simpan</button>
+          <a class="btn secondary" href="/pembayaran">Batal</a>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      (function () {
+        const tipeSelect = document.querySelector(
+          'select[name="tipe"], input[name="tipe"]'
+        );
+        const cash = document.getElementById("cashFields");
+        const transfer = document.getElementById("transferFields");
+
+        function toggle() {
+          const tipe = tipeSelect.value.toUpperCase();
+          if (tipe === "TRANSFER") {
+            transfer.style.display = "block";
+            cash.style.display = "none";
+          } else {
+            cash.style.display = "block";
+            transfer.style.display = "none";
+          }
+        }
+
+        if (tipeSelect && cash && transfer) {
+          toggle();
+          tipeSelect.addEventListener("change", toggle);
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+title Diagram Kelas Sistem Kursus Masak
+
+package "Model" {
+  abstract class Orang {
+    - nama: String
+    - alamat: String
+    - noHP: String
+  }
+
+  class Peserta {
+    - id: Long
+    - idPeserta: String
+  }
+
+  class Instruktur {
+    - id: Long
+    - idInstruktur: String
+    - spesialisasi: String
+  }
+
+  class KursusMasak {
+    - id: Long
+    - idKursus: String
+    - namaKursus: String
+    - biaya: Double
+  }
+
+  abstract class Pembayaran {
+    - id: Long
+    - idPembayaran: String
+    - jumlah: Double
+  }
+
+  class PembayaranCash {
+    - noRekening: String
+  }
+
+  class PembayaranTransfer {
+    - jumlahTunai: Double
+  }
+
+  class PembayaranForm {
+    - id: Long
+    - idPembayaran: String
+    - jumlah: Double
+    - tipe: String
+    - noRekening: String
+    - jumlahTunai: Double
+  }
+}
+
+Peserta --|> Orang
+Instruktur --|> Orang
+PembayaranCash --|> Pembayaran
+PembayaranTransfer --|> Pembayaran
+PembayaranForm ..> Pembayaran : konversi DTO
+KursusMasak "0..*" --> "1" Instruktur : instruktur
+KursusMasak "0..*" --> "1" Peserta : peserta
+
+@enduml

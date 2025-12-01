@@ -1,0 +1,12 @@
+com/kursusmasak/KursusMasakApplication.class
+com/kursusmasak/controller/KursusMasakController.class
+com/kursusmasak/controller/HomeController.class
+com/kursusmasak/model/Orang.class
+com/kursusmasak/repository/KursusMasakRepository.class
+com/kursusmasak/controller/PesertaController.class
+com/kursusmasak/model/KursusMasak.class
+com/kursusmasak/repository/PesertaRepository.class
+com/kursusmasak/controller/InstrukturController.class
+com/kursusmasak/repository/InstrukturRepository.class
+com/kursusmasak/model/Peserta.class
+com/kursusmasak/model/Instruktur.class

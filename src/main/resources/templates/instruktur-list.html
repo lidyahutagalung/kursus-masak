@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Daftar Instruktur</title>
+    <meta charset="UTF-8" />
+    <style>
+      :root {
+        --primary: #f06292;
+        --secondary: #fbcfe8;
+        --muted: #7c3a5c;
+        --border: #f4d9e7;
+        --bg: linear-gradient(135deg, #fff1f8, #ffe5f1 45%, #fff7fb);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        font-family: "Poppins", "Segoe UI", Tahoma, sans-serif;
+        color: #3b1429;
+        padding: 32px 16px;
+      }
+      .page {
+        max-width: 960px;
+        margin: 0 auto;
+        background: #fff7fb;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 14px 38px rgba(231, 84, 128, 0.12);
+      }
+      h1 {
+        margin: 0 0 16px;
+        color: #bf1658;
+        letter-spacing: 0.2px;
+      }
+      .nav {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .nav a {
+        background: #ffe0ed;
+        border: 1px solid #f5b7d2;
+        color: #b01352;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 10px 14px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(240, 98, 146, 0.16);
+      }
+      .nav a:hover {
+        background: #ffd1e4;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 8px;
+        border: 1px solid var(--border);
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        text-align: left;
+      }
+      thead {
+        background: #ffe7f2;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .actions a {
+        color: #b01352;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .actions a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>Daftar Instruktur</h1>
+      <div class="nav">
+        <a href="/instruktur/new">Tambah Instruktur Baru</a>
+        <a href="/">Home</a>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID Instruktur</th>
+            <th>Nama</th>
+            <th>Alamat</th>
+            <th>No HP</th>
+            <th>Spesialisasi</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="instruktur : ${instrukturs}">
+            <td th:text="${instruktur.idInstruktur}"></td>
+            <td th:text="${instruktur.nama}"></td>
+            <td th:text="${instruktur.alamat}"></td>
+            <td th:text="${instruktur.noHP}"></td>
+            <td th:text="${instruktur.spesialisasi}"></td>
+            <td class="actions">
+              <a th:href="@{/instruktur/edit/{id}(id=${instruktur.id})}">Edit</a>
+              <a
+                th:href="@{/instruktur/delete/{id}(id=${instruktur.id})}"
+                onclick="return confirm('Yakin ingin menghapus?')"
+                >Hapus</a
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>
